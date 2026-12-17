@@ -1,0 +1,53 @@
+<idea-plugin>
+    <id>com.danielverse.ecommerce-tools</id>
+    <name>DanielVerse E-commerce Tools</name>
+    <version>1.0.0</version>
+    <vendor email="danielenglish19960118@gmail.com" url="https://danielverse-store.pages.dev">DanielVerse</vendor>
+
+    <idea-version since-build="242"/>
+
+    <description><![CDATA[
+        Four offline e-commerce calculators in one tool window, for developers who also sell
+        online and want the numbers next to their code - no spreadsheet, no account, no network.<br><br>
+        <b>TariffScope - landed cost:</b> product cost + shipping + duty % + fees against your sale
+        price, with profit per unit and margin %. Know your real cost before you list.<br>
+        <b>ReturnScope - returns impact:</b> orders, return rate, average order value and return
+        shipping cost become expected returns, refund impact, net revenue and cost per order.<br>
+        <b>ListingScope - listing checklist:</b> title length, image count, bullet points and
+        keyword coverage scored 0-100, with concrete tips for the weakest parts.<br>
+        <b>StockPilot - reorder point:</b> daily sales, lead time, current stock and a safety
+        factor give your reorder point, days of stock left and a suggested order quantity.<br><br>
+        Everything runs offline inside the IDE: no network calls, no telemetry, no account and no
+        license lock. The only link is an explicit "Open pilot pricing" button that opens the
+        DanielVerse pricing page in your browser when you click it; the hosted pilot editions of
+        these tools are optional and are not required to use this plugin.<br><br>
+        Honest limits: these are quick estimates for planning, not tax, customs, accounting or
+        inventory advice. Real duty depends on HS code, origin and trade programs; real returns
+        and demand vary. Verify important decisions with qualified professionals and your own data.
+    ]]></description>
+
+    <change-notes><![CDATA[
+        <h3>1.0.0</h3>
+        <ul>
+            <li>Initial release: TariffScope, ReturnScope, ListingScope and StockPilot calculators in one right-anchored tool window.</li>
+            <li>Fully English interface, fully offline, no telemetry.</li>
+        </ul>
+    ]]></change-notes>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="E-commerce Tools"
+                    anchor="right"
+                    factoryClass="com.danielverse.ecommerce.EcommerceToolWindowFactory"/>
+    </extensions>
+
+    <actions>
+        <action id="com.danielverse.ecommerce.OpenToolWindow"
+                class="com.danielverse.ecommerce.OpenEcommerceToolWindowAction"
+                text="E-commerce Tools"
+                description="Open the DanielVerse E-commerce Tools tool window">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>
